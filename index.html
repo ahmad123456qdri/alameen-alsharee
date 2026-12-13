@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e3a5f" />
+  <meta name="application-name" content="حاسبة المعاد التهامي" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+  <title>حاسبة المساحات - المعاد التهامي (4356 م²)</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-dark: #142842;
+      --accent: #0d9488;
+      --accent-light: #e6f7f5;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-text: #92400e;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .summary-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      border-right: 5px solid var(--accent);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      direction: ltr;
+    }
+
+    .tafqeet-box {
+      background: var(--accent-light);
+      border: 1px solid #99f6e4;
+      color: #115e59;
+      padding: 12px 14px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+
+    .tafqeet-words {
+      font-size: 1.15rem;
+      color: #064e3b;
+      margin-top: 6px;
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 9px 12px;
+      border: 1px dashed #5eead4;
+      line-height: 1.65;
+    }
+
+    .tafqeet-sub {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 8px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      padding: 6px 10px;
+      border-radius: 7px;
+    }
+
+    .mode-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+    }
+
+    .mode-bar select {
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      color: var(--primary);
+      background: #fff;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-copy {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-print-shape {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-print-all {
+      background: #334155;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 110px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .section-heading { margin: 20px 0 6px; padding: 10px 12px; border-right: 5px solid var(--accent); background: #e8f3f2; border-radius: 8px; color: var(--primary); font-size: 1.05rem; }
+    .section-note { margin: 0 0 10px; color: var(--muted); font-size: .88rem; line-height: 1.7; }
+
+    .quad-angle-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:8px; }
+    .quad-angle-row input { flex:1; min-width:150px; }
+    .quad-status { font-size:.86rem; line-height:1.7; color:#475569; margin-top:6px; }
+    .shape-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e2e8f0;
+    }
+
+    .shape-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f1f5f9;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .shape-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      background: var(--primary);
+      color: #fff;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .clear-btn {
+      background: #fee2e2;
+      color: var(--danger);
+      border: none;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      text-align: center;
+      direction: ltr;
+      transition: border-color 0.2s;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #f0fdfa;
+    }
+
+    .shape-result {
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      border: 1px dashed #cbd5e1;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .shape-result span strong {
+      color: var(--primary);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .shape-words {
+      background: #f0fdfa;
+      border: 1px solid #ccfbf1;
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.92rem;
+      color: #115e59;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .result-details { margin-top:8px; border:1px solid #cbd5e1; border-radius:9px; background:#fff; overflow:hidden; }
+    .result-details summary { cursor:pointer; padding:10px 12px; color:#1e3a5f; font-weight:700; background:#f1f5f9; }
+    .result-details-body { padding:10px 12px; font-size:.88rem; line-height:1.8; }
+    .fraction-breakdown { display:grid; grid-template-columns:1fr auto; gap:5px 12px; }
+    .fraction-breakdown .fraction-value { direction:ltr; text-align:left; font-weight:700; color:#0f766e; }
+    .fraction-total { margin-top:8px; padding-top:8px; border-top:1px dashed #cbd5e1; font-weight:700; }
+    .shape-diff {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--warn-text);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-weight: 600;
+    }
+
+    .reset-all-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-reset-all {
+      background: var(--danger);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .table-wrapper {
+      background: var(--card);
+      border-radius: 12px;
+      overflow-x: auto;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e2e8f0;
+    }
+
+    .search-box {
+      padding: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 8px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 9px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: center;
+    }
+
+    td:nth-child(2) {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    tr.highlight-row {
+      background: #ccfbf1 !important;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .print-banner {
+      display: none;
+    }
+
+    .saved-parcel-row { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding:12px; border:1px solid #dbe3ec; border-radius:9px; margin:8px 0; background:#f8fafc; }
+    .saved-parcel-info { min-width:180px; flex:1; line-height:1.7; }
+    .saved-parcel-actions { display:flex; gap:6px; flex-wrap:wrap; }
+    .saved-parcel-actions button { border:0; border-radius:7px; padding:7px 10px; cursor:pointer; font-weight:700; }
+    .btn-load-record { background:#dbeafe; color:#1e40af; }
+    .btn-delete-record { background:#fee2e2; color:#b91c1c; }
+    .record-print-card { border:1px solid #94a3b8; padding:14px; margin:12px 0; border-radius:8px; break-inside:avoid; }
+    .record-print-card h3 { margin:0 0 8px; color:#1e3a5f; }
+    .record-print-card table { margin-top:8px; }
+    .record-print-card td { text-align:right; }
+    @media print {
+      body.printing-records header, body.printing-records .print-sheet-header, body.printing-records .print-sheet-footer, body.printing-records footer { display:none !important; }
+      body.printing-records .container > *:not(#tab-saved) { display:none !important; }
+      body.printing-records #tab-saved > *:not(#saved-print-area) { display:none !important; }
+      body.printing-records #tab-saved { display:block !important; }
+      body.printing-records #saved-print-area { display:block !important; }
+      body.printing-records .record-print-card { page-break-inside:avoid; }
+    }
+
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      header, .tabs, .reset-all-bar, .clear-btn, .btn-print-shape, .btn-print-all, .btn-copy, .search-box, footer {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .shape-card, .summary-card, .table-wrapper {
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+        break-inside: avoid;
+      }
+      body.printing-single .shape-card:not(.print-target) {
+        display: none !important;
+      }
+      body.printing-single .summary-card {
+        display: none !important;
+      }
+      .print-banner {
+        display: block !important;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #0f172a;
+        border-bottom: 2px solid #1e3a5f;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+    }
+  
+    /* Ornamental calligraphed badge & formal print sheet design */
+    .print-sheet-header {
+      display: none;
+    }
+    .print-sheet-footer {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 12mm 14mm 12mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      header, .tabs, .reset-all-bar, .clear-btn, .btn-print-shape, .btn-print-all, .btn-copy, .search-box, .mode-bar, footer, .print-banner {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .print-sheet-header {
+        display: block !important;
+        border: 2px solid #1e3a5f;
+        border-radius: 12px;
+        padding: 12px 16px;
+        margin-bottom: 14px;
+        background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%) !important;
+        position: relative;
+      }
+
+      .print-header-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+      }
+
+      .print-doc-meta {
+        text-align: right;
+      }
+
+      .print-doc-title {
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: #142842;
+        margin: 0 0 3px 0;
+      }
+
+      .print-doc-sub {
+        font-size: 0.82rem;
+        color: #475569;
+        font-weight: 600;
+      }
+
+      .amin-ornament-box {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 7px 18px;
+        border: 1.5px solid #b45309;
+        border-radius: 10px;
+        background: #fffbeb !important;
+        box-shadow: inset 0 0 0 2px #fef3c7;
+        min-width: 230px;
+      }
+
+      .amin-role-tag {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #92400e;
+        letter-spacing: 0.3px;
+        margin-bottom: 2px;
+      }
+
+      .amin-calligraphy-name {
+        font-family: 'Aref Ruqaa', 'Amiri', 'Traditional Arabic', 'DecoType Naskh', Georgia, serif !important;
+        font-size: 1.48rem !important;
+        font-weight: 700 !important;
+        color: #142842 !important;
+        line-height: 1.3 !important;
+        padding: 0 6px;
+        border-bottom: 1.5px double #d97706;
+      }
+
+      .print-context-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 0.82rem;
+        color: #1e3a5f;
+        font-weight: 700;
+      }
+
+      .shape-card, .summary-card, .table-wrapper {
+        box-shadow: none !important;
+        border: 1.2px solid #94a3b8 !important;
+        border-radius: 10px !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 12px !important;
+      }
+
+      .summary-card {
+        border-right: 5px solid #0d9488 !important;
+      }
+
+      body.printing-single .shape-card:not(.print-target),
+      body.printing-single .table-wrapper:not(.print-target) {
+        display: none !important;
+      }
+
+      body.printing-single .summary-card {
+        display: none !important;
+      }
+
+      .print-sheet-footer {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 14px;
+        padding-top: 10px;
+        border-top: 1.5px solid #1e3a5f;
+        font-size: 0.8rem;
+        color: #334155;
+        font-weight: 600;
+      }
+
+      .print-sig-box {
+        text-align: center;
+        min-width: 190px;
+      }
+
+      .print-sig-line {
+        margin-top: 14px;
+        border-top: 1px dashed #64748b;
+        padding-top: 3px;
+        font-size: 0.75rem;
+        color: #475569;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>جدول مساحة الأرض (المعاد التهامي)</h1>
+  <p>إعداد: الأمين الشرعي محمد القاري | المعاد التهامي = 4,356 م²</p>
+</header>
+
+<div class="container">
+    <!-- Styled Ornamental Print Header -->
+  <div class="print-sheet-header" id="print-sheet-header">
+    <div class="print-header-top">
+      <div class="print-doc-meta">
+        <div class="print-doc-title" id="print-doc-title">محضر قياس وحساب مساحة الأرض بالمعاد التهامي</div>
+        <div class="print-doc-sub" id="print-doc-sub">المرجع المعتمد: المعاد التهامي = 4,356 م² • كسور تهامة</div>
+      </div>
+      <div class="amin-ornament-box" aria-label="الأمين الشرعي محمد القاري">
+        <span class="amin-role-tag">✦ الأمين الشرعي ✦</span>
+        <span class="amin-calligraphy-name">محمد القاري</span>
+      </div>
+    </div>
+    <div class="print-context-bar">
+      <span id="print-context-label">النطاق: مساحة العمل الكاملة</span>
+      <span id="print-date-label">التاريخ: —</span>
+    </div>
+  </div>
+
+  <!-- Summary Panel -->
+  <div class="summary-card">
+    <div class="summary-grid">
+      <div class="stat-box">
+        <div class="stat-label">إجمالي المساحة (بالمتر المربع)</div>
+        <div class="stat-value" id="total-sqm">675.000</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">إجمالي المساحة (بالمعاد التهامي)</div>
+        <div class="stat-value" id="total-maad">0.154959</div>
+      </div>
+    </div>
+
+    <div class="mode-bar">
+      <label for="calc-mode">طريقة الصياغة:</label>
+      <select id="calc-mode">
+        <option value="auto" selected>تلقائي (تنقيص من المعاد الأعلى عند القرب منه مثل "معادين إلا ...")</option>
+        <option value="floor">جمع الكسور على المعاد الأدنى ("معاد و...")</option>
+      </select>
+    </div>
+
+    <div class="tafqeet-box">
+      <div>الكتابة بالأحرف وفارق الأمتار:</div>
+      <div class="tafqeet-words" id="tafqeet-words">ثمن معاد</div>
+      <div class="tafqeet-sub" id="tafqeet-detail">حساب فارق الأمتار...</div>
+    </div>
+
+    <div class="action-row">
+      <button class="btn-copy" id="btn-copy-words">📋 نسخ النص بالأحرف</button>
+      <button class="btn-print-all" id="btn-print-whole">🖨️ طباعة مساحة العمل كاملة</button>
+    </div>
+  </div>
+
+  <!-- Direct Square Meter to Ma'ad Words Converter Card -->
+  <div class="shape-card" id="card-sqm-to-words" style="border-right: 4px solid var(--primary);">
+    <div class="shape-header">
+      <div class="shape-title"><span class="badge" style="background:var(--accent);">م²</span> تحويل إجمالي المساحة بالمتر المربع إلى كتابة بالمعاد والأمتار</div>
+      <div class="card-actions">
+        <button class="btn-print-shape" id="btn-print-direct">🖨️ طباعة</button>
+        <button class="clear-btn" id="btn-clear-direct">مسح</button>
+      </div>
+    </div>
+    <div class="inputs-grid" style="grid-template-columns: 1fr auto; align-items: end;">
+      <div class="input-group" style="margin-bottom:0;">
+        <label>أدخل الإجمالي بالمتر المربع (م²) أو استخدم إجمالي الأشكال</label>
+        <input type="number" step="any" id="direct_sqm_input" placeholder="مثال: 8036.45 أو 4625 أو 4356" />
+      </div>
+      <button class="btn-copy" style="padding:10px 14px;" id="btn-use-total">استخدام الإجمالي (675)</button>
+    </div>
+    <div class="shape-result" style="margin-top:10px;">
+      <span>القيمة العشرية بالمعاد: <strong id="direct_maad_val">0.154959</strong></span>
+      <span>المعاد الصحيح: <strong id="direct_maad_int">0</strong></span>
+      <span>المساحة المدخلة: <strong id="direct_sqm_disp">675.000</strong> م²</span>
+    </div>
+    <div class="shape-words">الكتابة بالمعاد: <span id="direct_maad_words">ثمن معاد</span></div>
+    <div class="shape-diff" id="direct_maad_diff">فارق الأمتار...</div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="shapes">📐 حساب المساحات</button>
+    <button class="tab-btn" data-tab="reverse">📏 حاسبة الطول/العرض</button>
+    <button class="tab-btn" data-tab="fractions">📊 جدول كسور تهامة</button>
+    <button class="tab-btn" data-tab="saved">🗂️ سجل قطع الأراضي</button>
+  </div>
+
+  <!-- Tab 1: Land Shapes -->
+  <div id="tab-shapes" class="tab-content active">
+    <div class="reset-all-bar">
+      <button class="btn-reset-all" id="btn-reset-shapes">مسح جميع الحقول</button>
+      <button class="btn-print-all" id="btn-print-shapes-all">🖨️ طباعة جميع الأشكال</button>
+    </div>
+
+    <h2 class="section-heading">أولاً: المستطيل المنتظم</h2>
+    <p class="section-note">أدخل الطول والعرض. ويمكن إدخال قياس الضلع المقابل أيضًا؛ يجب أن يتساوى كل ضلعين متقابلين حتى يكون الشكل مستطيلاً منتظمًا.</p>
+
+    <!-- Shape 1: Rectangle 1 -->
+    <div class="shape-card" id="card-1">
+      <div class="shape-header">
+        <div class="shape-title"><span class="badge">①</span> المستطيل الأول</div>
+        <div class="card-actions">
+          <button class="btn-print-shape" data-print-card="card-1" data-print-title="المستطيل الأول ①">🖨️ طباعة هذا الشكل</button>
+          <button class="clear-btn" data-clear="r1_l1,r1_l2,r1_w1,r1_w2">مسح</button>
+        </div>
+      </div>
+      <div class="inputs-grid">
+        <div class="input-group">
+          <label>الطول 1 (م)</label>
+          <input type="number" step="any" id="r1_l1" placeholder="0" />
+        </div>
+        <div class="input-group">
+          <label>الطول 2 المقابل (اختياري)</label>
+          <input type="number" step="any" id="r1_l2" placeholder="0" />
+        </div>
+        <div class="input-group">
+          <label>العرض 1 (م)</label>
+          <input type="number" step="any" id="r1_w1" placeholder="0" />
+        </div>
+        <div class="input-group">
+          <label>العرض 2 المقابل (اختياري)</label>
+          <input type="number" step="any" id="r1_w2" placeholder="0" />
+        </div>
+      </div>
+      <div class="shape-result">
+        <span>المساحة: <strong id="res1_sqm">0.000</strong> م²</span>
+        <span>بالمعاد: <strong id="res1_maad">0.000000</strong></span>
+      </div>
+      <div class="shape-words">بالأحرف: <span id="words1">صفر معاد</span></div>
+      <div class="shape-diff" id="diff1"></div>
+    </div>
+
+    <!-- Shape 2: Rectangle 2 -->
+    <div class="shape-card" id="card-2">
+      <div class="shape-header">
+        <div class="shape-title"><span class="badge">②</span> المستطيل الثاني</div>
+        <div class="card-actions">
+          <button class="btn-print-shape" data-print-card="card-2" data-print-title="المستطيل الثاني ②">🖨️ طباعة هذا الشكل</button>
+          <button class="clear-btn" data-clear="r2_l1,r2_l2,r2_w1,r2_w2">مسح</button>
+        </div>
+      </div>
+      <div class="inputs-grid">
+        <div class="input-group">
+          <label>الطول 1 (م)</label>
+          <input type="number" step="any" id="r2_l1" placeholder="0" />
+        </div>
+        <div class="input-group">
+          <label>الطول 2 المقابل (اختياري)</label>
+          <input type="number" step="any" id="r2_l2" placeholder="0" />
+        </div>
+        <div class="input-group">
+          <label>العرض 1 (م)</label>
+          <input type="number" step="any" id="r2_w1" placeholder="0" />
+        </div>
+        <div class="input-group">
+          <label>العرض 2 المقابل (اختياري)</label>
+          <input type="number" step="any" id="r2_w2" placeholder="0" />
+        </div>
+      </div>
+      <div class="shape-result">
+        <span>المساحة: <strong id="res2_sqm">0.000</strong> م²</span>
+        <span>بالمعاد: <strong id="res2_maad">0.000000</strong></span>
+      </div>
+      <div class="shape-words">بالأحرف: <span id="words2">صفر معاد</span></div>
+      <div class="shape-diff" id="diff2"></div>
+    </div>
+
+    <!-- Shape 3: Rectangle 3 -->
+    <div class="shape-card" id="card-3">
+      <div class="shape-header">
+        <div class="shape-title"><span class="badge">③</span> المستطيل الثالث</div>
+        <div class="card-actions">
+          <button class="btn-print-shape" data-print-card="card-3" data-print-title="المستطيل الثالث ③">🖨️ طباعة هذا الشكل</button>
+          <button class="clear-btn" data-clear="r3_l1,r3_l2,r3_w1,r3_w2">مسح</button>
+        </div>
+      </div>
+      <div class="inputs-grid">
+        <div class="input-group">
+          <label>الطول 1 (م)</label>
+          <input type="number" step="any" id="r3_l1" placeholder="0" />
+        </div>
+        <div class="input-group">
+          <label>الطول 2 المقابل (اختياري)</label>
+          <input type="number" step="any" id="r3_l2" placeholder="0" />
+        </div>
+        <div class="input-group">
+          <label>العرض 1 (م)</label>
+          <input type="number" step="any" id="r3_w1" placeholder="0" />
+        </div>
+        <div class="input-group">
+          <label>العرض 2 المقابل (اختياري)</label>
+          <input type="number" step="any" id="r3_w2" placeholder="0" />
+        </div>
+      </div>
+      <div class="shape-result">
+        <span>المساحة: <strong id="res3_sqm">0.000</strong> م²</span>
+        <span>بالمعاد: <strong id="res3_maad">0.000000</strong></span>
+      </div>
+      <div class="shape-words">بالأحرف: <span id="words3">صفر معاد</span></div>
+      <div class="shape-diff" id="diff3"></div>
+    </div>
+
+    <h2 class="section-heading">ثانياً: الرباعي غير المنتظم (المستطيل غير المنتظم)</h2>
+    <p class="section-note">أدخل أطوال الأضلاع الأربعة. لا يمكن استخراج مساحة دقيقة من الأضلاع وحدها دون قطر أو زاوية؛ لذلك الناتج تقديري فقط وفق افتراض رباعي دائري.</p>
+    <!-- Shape 7: Irregular Quadrilateral -->
+    <div class="shape-card" id="card-7" style="border-right: 4px solid var(--accent);">
+      <div class="shape-header">
+        <div class="shape-title"><span class="badge">❼</span> المستطيل غير المنتظم / رباعي الأضلاع (قانون براهماغوبتا)</div>
+        <div class="card-actions">
+          <button class="btn-print-shape" data-print-card="card-7" data-print-title="رباعي الأضلاع غير منتظم ❼">🖨️ طباعة هذا الشكل</button>
+          <button class="clear-btn" data-clear="q7_e,q7_w,q7_s,q7_n">مسح</button>
+        </div>
+      </div>
+      <div class="inputs-grid">
+        <div class="input-group">
+          <label>الضلع الأول (يمين - م)</label>
+          <input type="number" step="any" id="q7_e" placeholder="0" />
+        </div>
+        <div class="input-group">
+          <label>الضلع الثاني (يسار - م)</label>
+          <input type="number" step="any" id="q7_w" placeholder="0" />
+        </div>
+        <div class="input-group">
+          <label>الضلع الثالث (أسفل - م)</label>
+          <input type="number" step="any" id="q7_s" placeholder="0" />
+        </div>
+        <div class="input-group">
+          <label>الضلع الرابع (أعلى - م)</label>
+          <input type="number" step="any" id="q7_n" placeholder="0" />
+        </div>
+      </div>
+      <p class="section-note">أدخل أطوال الأضلاع الأربعة بالمتر. تُحسب المساحة بقانون براهماغوبتا على أنها المساحة القصوى الممكنة لهذه الأضلاع إذا كان الرباعي دائريًا.</p>
+      <div class="shape-result">
+        <span>المساحة التقديرية القصوى: <strong id="res7_sqm">0.000</strong> م²</span>
+        <span>بالمعاد: <strong id="res7_maad">0.000000</strong></span>
+      </div>
+      <div class="shape-words">بالأحرف: <span id="words7">صفر معاد</span></div>
+      <div class="shape-diff" id="diff7"></div>
+      <details class="result-details" id="q7-breakdown-details">
+        <summary>عرض تفصيل النتيجة والكسور التهامية</summary>
+        <div class="result-details-body" id="q7-breakdown">أدخل الأضلاع الأربعة لعرض التفصيل.</div>
+      </details>
+      <div class="shape-diff" id="q7-note" style="color:#9a5b00;font-weight:600;">تنبيه: براهماغوبتا يعطي أكبر مساحة ممكنة لهذه الأضلاع عند كون الرباعي دائريًا. لا يمكن معرفة المساحة الفعلية بدقة من الأضلاع الأربعة وحدها.</div>
+    </div>
+
+
+    <h2 class="section-heading">أشكال رباعية إضافية: شبه المنحرف</h2>
+    <p class="section-note">أدخل طولي القاعدتين المتوازيتين والارتفاع العمودي بينهما؛ لا تدخل الضلع المائل بدل الارتفاع.</p>
+    <!-- Shape 4: Trapezoid -->
+    <div class="shape-card" id="card-4">
+      <div class="shape-header">
+        <div class="shape-title"><span class="badge">❹</span> شبه منحرف</div>
+        <div class="card-actions">
+          <button class="btn-print-shape" data-print-card="card-4" data-print-title="شبه منحرف ❹">🖨️ طباعة هذا الشكل</button>
+          <button class="clear-btn" data-clear="t4_w,t4_e,t4_s,t4_n">مسح</button>
+        </div>
+      </div>
+      <div class="inputs-grid">
+        <div class="input-group">
+          <label>القاعدة المتوازية الأولى (م)</label>
+          <input type="number" step="any" id="t4_w" placeholder="طول القاعدة الأولى" />
+        </div>
+        <div class="input-group">
+          <label>القاعدة المتوازية الثانية (م)</label>
+          <input type="number" step="any" id="t4_e" placeholder="طول القاعدة الثانية" />
+        </div>
+        <div class="input-group">
+          <label>الارتفاع العمودي بين القاعدتين (م)</label>
+          <input type="number" step="any" id="t4_s" placeholder="الارتفاع العمودي" />
+        </div>
+      </div>
+      <div class="shape-result">
+        <span>المساحة: <strong id="res4_sqm">0.000</strong> م²</span>
+        <span>بالمعاد: <strong id="res4_maad">0.000000</strong></span>
+      </div>
+      <div class="shape-words">بالأحرف: <span id="words4">صفر معاد</span></div>
+      <div class="shape-diff" id="diff4"></div>
+    </div>
+
+    <h2 class="section-heading">ثالثاً: المثلث المنتظم (متساوي الأضلاع)</h2>
+    <p class="section-note">أدخل طول ضلع واحد؛ يفترض أن الأضلاع الثلاثة متساوية والزوايا 60 درجة.</p>
+
+    <!-- Shape 5: Triangle 1 -->
+    <div class="shape-card" id="card-5">
+      <div class="shape-header">
+        <div class="shape-title"><span class="badge">❺</span> المثلث المنتظم - متساوي الأضلاع</div>
+        <div class="card-actions">
+          <button class="btn-print-shape" data-print-card="card-5" data-print-title="المثلث الأول ❺">🖨️ طباعة هذا الشكل</button>
+          <button class="clear-btn" data-clear="tri5_side">مسح</button>
+        </div>
+      </div>
+      <div class="inputs-grid">
+        <div class="input-group">
+          <label>طول الضلع (م)</label>
+          <input type="number" step="any" id="tri5_side" placeholder="أدخل طول ضلع واحد" />
+        </div>
+      </div>
+      <div class="shape-result">
+        <span>المساحة: <strong id="res5_sqm">0.000</strong> م²</span>
+        <span>بالمعاد: <strong id="res5_maad">0.000000</strong></span>
+      </div>
+      <div class="shape-words">بالأحرف: <span id="words5">صفر معاد</span></div>
+      <div class="shape-diff" id="diff5"></div>
+    </div>
+
+    <h2 class="section-heading">رابعاً: المثلث غير المنتظم الزوايا</h2>
+    <p class="section-note">أدخل أطوال الأضلاع الثلاثة؛ تُحسب المساحة بصيغة هيرون، بشرط أن يكون مجموع أي ضلعين أكبر من الثالث.</p>
+
+    <!-- Shape 6: Triangle 2 -->
+    <div class="shape-card" id="card-6">
+      <div class="shape-header">
+        <div class="shape-title"><span class="badge">❻</span> المثلث غير المنتظم الزوايا (ثلاثة أضلاع) 📐</div>
+        <div class="card-actions">
+          <button class="btn-print-shape" data-print-card="card-6" data-print-title="المثلث الثاني ❻">🖨️ طباعة هذا الشكل</button>
+          <button class="clear-btn" data-clear="tri6_a,tri6_b,tri6_c">مسح</button>
+        </div>
+      </div>
+      <div class="inputs-grid">
+        <div class="input-group">
+          <label>الضلع الأول (م)</label>
+          <input type="number" step="any" id="tri6_a" placeholder="0" />
+        </div>
+        <div class="input-group">
+          <label>الضلع الثاني (م)</label>
+          <input type="number" step="any" id="tri6_b" placeholder="0" />
+        </div>
+        <div class="input-group">
+          <label>الضلع الثالث (م)</label>
+          <input type="number" step="any" id="tri6_c" placeholder="0" />
+        </div>
+      </div>
+      <div class="shape-result">
+        <span>المساحة: <strong id="res6_sqm">0.000</strong> م²</span>
+        <span>بالمعاد: <strong id="res6_maad">0.000000</strong></span>
+      </div>
+      <div class="shape-words">بالأحرف: <span id="words6">صفر معاد</span></div>
+      <div class="shape-diff" id="diff6"></div>
+    </div>
+  </div>
+
+  <!-- Tab 2: Length x Width Calculator -> outputs Area in m² + Ma'ad + Arabic words -->
+  <div id="tab-reverse" class="tab-content">
+    <div class="shape-card" id="card-reverse">
+      <div class="shape-header">
+        <div class="shape-title">📏 حساب المساحة (طول × عرض) وتحويلها إلى المعاد</div>
+        <button class="btn-print-shape" data-print-card="card-reverse" data-print-title="حاسبة المساحة (طول × عرض) بالمعاد">🖨️ طباعة</button>
+      </div>
+      <div class="inputs-grid">
+        <div class="input-group">
+          <label>الطول (م)</label>
+          <input type="number" step="any" id="rev_len" placeholder="مثال: 100" />
+        </div>
+        <div class="input-group">
+          <label>العرض (م)</label>
+          <input type="number" step="any" id="rev_wid" placeholder="مثال: 66" />
+        </div>
+      </div>
+      <div class="shape-result" style="margin-bottom: 8px;">
+        <span>المساحة بالمتر المربع: <strong id="rev_sqm">0.000</strong> م²</span>
+        <span>النتيجة بالمعاد: <strong id="rev_maad_disp">0.000000</strong></span>
+      </div>
+      <div class="tafqeet-box" style="margin-bottom:8px;">
+        النتيجة بالمعاد كتابة: <div class="tafqeet-words" id="rev_maad_words">صفر معاد</div>
+      </div>
+      <div class="shape-diff" id="rev_maad_diff"></div>
+    </div>
+  </div>
+
+  <!-- Tab 3: Tihama Fractions Database (35 Fractions) -->
+  <div id="tab-fractions" class="tab-content">
+    <div class="table-wrapper" id="card-fractions">
+      <div class="search-box" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <input type="text" id="fraction-search" style="flex:1;min-width:180px;" placeholder="ابحث باسم الكسر التهامي (مثال: ربع، ثمن، إلا...)" />
+        <button class="btn-print-shape" data-print-card="card-fractions" data-print-title="جدول كسور تهامة">🖨️ طباعة الجدول</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>م</th>
+            <th>الكسر التهامي</th>
+            <th>الكسر العادي</th>
+            <th>القيمة العشرية</th>
+            <th>النسبة المئوية</th>
+            <th>المساحة (م²)</th>
+          </tr>
+        </thead>
+        <tbody id="fractions-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+    <!-- Tab 4: Saved land parcels -->
+  <div id="tab-saved" class="tab-content">
+    <div class="shape-card">
+      <h2 class="section-heading" style="margin-top:0">بيانات القطعة الحالية</h2>
+      <p class="section-note">اكتب اسم القطعة وبياناتها؛ تُحفظ تلقائياً أثناء العمل على هذا الجهاز. يمكنك أيضاً تنزيل نسخة احتياطية.</p>
+      <div class="inputs-grid">
+        <div class="input-group"><label for="parcel-name">اسم القطعة أو رقمها *</label><input id="parcel-name" type="text" placeholder="مثال: قطعة الكرد رقم 1" /></div>
+        <div class="input-group"><label for="parcel-owner">اسم المالك (اختياري)</label><input id="parcel-owner" type="text" placeholder="اسم المالك" /></div>
+        <div class="input-group" style="grid-column:1/-1"><label for="parcel-notes">ملاحظات عن القطعة (اختياري)</label><input id="parcel-notes" type="text" placeholder="الموقع أو الحدود أو أي ملاحظة" /></div>
+      </div>
+      <div class="action-row">
+        <button class="btn-copy" id="btn-save-parcel">💾 حفظ القطعة الحالية</button>
+        <button class="btn-print-all" id="btn-export-json">تنزيل نسخة احتياطية</button>
+        <label class="btn-print-all" for="import-json" style="cursor:pointer">استيراد نسخة احتياطية</label>
+        <input id="import-json" type="file" accept="application/json,.json" style="display:none" />
+      </div>
+      <p class="section-note" id="parcel-save-status" aria-live="polite">الحفظ التلقائي جاهز — ستُحفظ تغييراتك على هذا الجهاز.</p>
+      <p class="section-note" id="autosave-status" role="status" aria-live="polite" style="color:#0f766e;font-weight:700">● الحفظ التلقائي مفعّل</p>
+    </div>
+    <div class="shape-card">
+      <div class="shape-header"><div class="shape-title">📚 القطع المحفوظة</div><div class="card-actions"><button class="btn-print-all" id="btn-print-parcels">🖨️ حفظ السجل PDF / طباعة</button></div></div>
+      <div id="saved-parcels-list"><p class="section-note">لا توجد قطع محفوظة بعد.</p></div>
+    </div>
+    <div id="saved-print-area" style="display:none"></div>
+  </div>
+
+  <!-- Styled Print Footer -->
+  <div class="print-sheet-footer" id="print-sheet-footer">
+    <div>
+      <div>معتمد لدى الأمين الشرعي: <strong style="color:#142842;">محمد القاري</strong></div>
+      <div style="font-size:0.74rem;color:#64748b;margin-top:2px;">المعاد التهامي = 4,356 م²</div>
+    </div>
+    <div class="print-sig-box">
+      <div style="font-weight:700;color:#142842;">توقيع وختم الأمين الشرعي</div>
+      <div class="print-sig-line">محمد القاري</div>
+    </div>
+  </div>
+
+  <footer>
+    إعداد: الأمين الشرعي محمد القاري • المعاد التهامي = 4,356 م²
+  </footer>
+</div>
+
+<script>
+(function() {
+  const MAAD_SQM = 4356.0;
+  let currentTotalSqm = 675.0;
+  let currentHighlightIdx = -1;
+
+  const TIHAMA_FRACTIONS = [
+    { name: "إلا ثمن الثمن", frac: "63/64", val: 63 / 64 },
+    { name: "إلا ربع الثمن", frac: "31/32", val: 31 / 32 },
+    { name: "إلا نصف الثمن", frac: "15/16", val: 15 / 16 },
+    { name: "إلا ثمن وربع الثمن", frac: "29/32", val: 29 / 32 },
+    { name: "إلا ثمن", frac: "7/8", val: 7 / 8 },
+    { name: "إلا ثمن إلا ربع الثمن", frac: "27/32", val: 27 / 32 },
+    { name: "إلا ربع ونصف الثمن", frac: "13/16", val: 13 / 16 },
+    { name: "إلا ربع وربع الثمن", frac: "25/32", val: 25 / 32 },
+    { name: "ثلاثة أرباع", frac: "3/4", val: 3 / 4 },
+    { name: "إلا ربع إلا ربع الثمن", frac: "23/32", val: 23 / 32 },
+    { name: "نصف وثمن ونصف الثمن", frac: "11/16", val: 11 / 16 },
+    { name: "نصف وثمن وربع الثمن", frac: "21/32", val: 21 / 32 },
+    { name: "نصف وثمن", frac: "5/8", val: 5 / 8 },
+    { name: "نصف ونصف الثمن", frac: "9/16", val: 9 / 16 },
+    { name: "نصف وربع الثمن", frac: "17/32", val: 17 / 32 },
+    { name: "نصف", frac: "1/2", val: 1 / 2 },
+    { name: "ربع وثمن ونصف الثمن", frac: "7/16", val: 7 / 16 },
+    { name: "ربع وثمن", frac: "3/8", val: 3 / 8 },
+    { name: "ربع وثمن إلا ربع الثمن", frac: "11/32", val: 11 / 32 },
+    { name: "ربع ونصف الثمن", frac: "5/16", val: 5 / 16 },
+    { name: "ربع وربع الثمن", frac: "9/32", val: 9 / 32 },
+    { name: "ربع", frac: "1/4", val: 1 / 4 },
+    { name: "ربع إلا ربع الثمن", frac: "7/32", val: 7 / 32 },
+    { name: "ربع إلا نصف الثمن", frac: "3/16", val: 3 / 16 },
+    { name: "ثمن", frac: "1/8", val: 1 / 8 },
+    { name: "ثمن إلا ربع الثمن", frac: "3/32", val: 3 / 32 },
+    { name: "نصف الثمن", frac: "1/16", val: 1 / 16 },
+    { name: "ربع الثمن", frac: "1/32", val: 1 / 32 },
+    { name: "ثمن الثمن", frac: "1/64", val: 1 / 64 }
+  ];
+
+  const ONES_AR = ["", "واحد", "اثنان", "ثلاثة", "أربعة", "خمسة", "ستة", "سبعة", "ثمانية", "تسعة"];
+  const TENS_AR = ["", "عشرة", "عشرون", "ثلاثون", "أربعون", "خمسون", "ستون", "سبعون", "ثمانون", "تسعون"];
+  const HUNDREDS_AR = ["", "مائة", "مائتان", "ثلاثمائة", "أربعمائة", "خمسمائة", "ستمائة", "سبعمائة", "ثمانمائة", "تسعمائة"];
+
+  function numberToArabicCardinal(n) {
+    n = Math.floor(Math.abs(n));
+    if (n <= 0) return "";
+    if (n < 10) return ONES_AR[n];
+    if (n === 10) return "عشرة";
+    if (n === 11) return "أحد عشر";
+    if (n === 12) return "اثنا عشر";
+    if (n < 20) return `${ONES_AR[n - 10]} عشر`;
+    if (n < 100) {
+      const u = n % 10;
+      const t = Math.floor(n / 10);
+      return u === 0 ? TENS_AR[t] : `${ONES_AR[u]} و${TENS_AR[t]}`;
+    }
+    if (n < 1000) {
+      const h = Math.floor(n / 100);
+      const rest = n % 100;
+      return rest === 0 ? HUNDREDS_AR[h] : `${HUNDREDS_AR[h]} و${numberToArabicCardinal(rest)}`;
+    }
+    const th = Math.floor(n / 1000);
+    const rest = n % 1000;
+    let thWord = "";
+    if (th === 1) thWord = "ألف";
+    else if (th === 2) thWord = "ألفان";
+    else if (th >= 3 && th <= 10) thWord = `${numberToArabicCardinal(th)} آلاف`;
+    else thWord = `${numberToArabicCardinal(th)} ألف`;
+    return rest === 0 ? thWord : `${thWord} و${numberToArabicCardinal(rest)}`;
+  }
+
+  function formatMaadIntegerPart(n) {
+    if (n <= 0) return "";
+    if (n === 1) return "معاد";
+    if (n === 2) return "معادان";
+    return `${numberToArabicCardinal(n)} معاد`;
+  }
+
+  function formatMetersDiffText(diffSqm) {
+    const rounded = Math.round(diffSqm * 100) / 100;
+    if (Math.abs(rounded) < 0.05) {
+      return "مطابق تماماً (بدون زيادة أو نقص يُذكر في الأمتار)";
+    }
+    const absVal = Math.abs(rounded);
+    const isInt = Math.abs(absVal - Math.round(absVal)) < 0.01;
+    const numStr = isInt ? `${Math.round(absVal)}` : absVal.toFixed(2);
+    const meterWord = isInt && Math.round(absVal) === 1 ? "متر" : (isInt && Math.round(absVal) === 2 ? "متران" : "أمتار");
+    if (rounded > 0) {
+      return `وتزيد ${numStr} ${meterWord} على الكسر المختار (${rounded.toFixed(2)} م²)`;
+    } else {
+      return `إلا ${numStr} ${meterWord} من الكسر المختار (${absVal.toFixed(2)} م²)`;
+    }
+  }
+
+  function findClosestFraction(targetFrac) {
+    let bestIdx = 0;
+    let minDiff = Math.abs(TIHAMA_FRACTIONS[0].val - targetFrac);
+    for (let i = 1; i < TIHAMA_FRACTIONS.length; i++) {
+      const diff = Math.abs(TIHAMA_FRACTIONS[i].val - targetFrac);
+      if (diff < minDiff) {
+        minDiff = diff;
+        bestIdx = i;
+      }
+    }
+    return { idx: bestIdx, item: TIHAMA_FRACTIONS[bestIdx] };
+  }
+
+  const TIHAMA_ATOMS = [
+    { name: "نصف", val: 1 / 2 },
+    { name: "ربع", val: 1 / 4 },
+    { name: "ثمن", val: 1 / 8 },
+    { name: "نصف الثمن", val: 1 / 16 },
+    { name: "ربع الثمن", val: 1 / 32 },
+    { name: "ثمن الثمن", val: 1 / 64 }
+  ];
+
+  function buildChainFractions(targetFrac, maxTerms) {
+    if (targetFrac <= 1e-9) return { parts: [], sumVal: 0, remainder: 0 };
+    const chosen = [];
+    let rem = targetFrac;
+    // Use only the recognized fractions down to 1/64. Smaller residuals are converted to square metres.
+    for (const atom of TIHAMA_ATOMS) {
+      if (atom.val <= rem + 1e-10) {
+        chosen.push(atom);
+        rem -= atom.val;
+      }
+    }
+    if (Math.abs(rem) < 1e-10) rem = 0;
+    return { parts: chosen, sumVal: chosen.reduce((sum, item) => sum + item.val, 0), remainder: rem };
+  }
+
+  function formatMetersPhrase(diffSqm) {
+    const rounded = Math.round(diffSqm * 100) / 100;
+    if (Math.abs(rounded) < 0.05) {
+      return { phrase: "", detail: "مطابق تماماً (بدون زيادة أو نقص يُذكر في الأمتار)" };
+    }
+    const absVal = Math.abs(rounded);
+    const isInt = Math.abs(absVal - Math.round(absVal)) < 0.01;
+    const numStr = isInt ? `${Math.round(absVal)}` : absVal.toFixed(2);
+    const meterWord = isInt && Math.round(absVal) === 1
+      ? "متر"
+      : (isInt && Math.round(absVal) === 2 ? "متران" : "أمتار");
+
+    if (rounded > 0) {
+      return {
+        phrase: `وزيادة ${numStr} ${meterWord}`,
+        detail: `زيادة ${numStr} ${meterWord} على مجموع الكسور المذكورة (${rounded.toFixed(2)} م²)`
+      };
+    } else {
+      return {
+        phrase: `إلا ${numStr} ${meterWord}`,
+        detail: `نقص ${numStr} ${meterWord} عن مجموع الكسور المذكورة (${absVal.toFixed(2)} م²)`
+      };
+    }
+  }
+
+  function sqmToMaadWords(totalSqm) {
+    if (!totalSqm || totalSqm <= 0) {
+      return {
+        text: "صفر معاد",
+        diffText: "لا توجد مساحة محسوبة بعد",
+        intPart: 0,
+        maadVal: 0,
+        bestIdx: -1
+      };
+    }
+
+    const totalMaad = totalSqm / MAAD_SQM;
+    const intPart = Math.floor(totalMaad);
+    const rem = totalMaad - intPart;
+    const modeEl = document.getElementById('calc-mode');
+    const mode = modeEl ? modeEl.value : 'auto';
+
+    if (rem < 1e-6) {
+      const maadLabel = formatMaadIntegerPart(intPart);
+      return {
+        text: maadLabel,
+        diffText: formatMetersPhrase(totalSqm - intPart * MAAD_SQM).detail,
+        intPart,
+        maadVal: totalMaad,
+        bestIdx: -1
+      };
+    }
+
+    const ceilPart = intPart + 1;
+    const missingFromCeil = ceilPart - totalMaad;
+
+    // Subtractive mode from upper Ma'ad only when strictly above half Ma'ad and near the upper Ma'ad
+    if (mode === 'auto' && rem > 0.5 && missingFromCeil > 0.002 && missingFromCeil <= 0.35) {
+      const subChain = buildChainFractions(missingFromCeil, 5);
+      const upperLabel = formatMaadIntegerPart(ceilPart);
+      const approxSqm = (ceilPart - subChain.sumVal) * MAAD_SQM;
+      const diffSqm = totalSqm - approxSqm;
+      const metersInfo = formatMetersPhrase(diffSqm);
+
+      const chainStr = subChain.parts.length > 0
+        ? subChain.parts.map(p => p.name).join(" و")
+        : findClosestFraction(missingFromCeil).item.name;
+
+      let fullWords = `${upperLabel} إلا ${chainStr}`;
+      if (metersInfo.phrase) {
+        fullWords = `${fullWords} ${metersInfo.phrase}`;
+      }
+
+      const closestSingle = findClosestFraction(missingFromCeil);
+      return {
+        text: fullWords,
+        diffText: metersInfo.detail,
+        intPart,
+        maadVal: totalMaad,
+        bestIdx: closestSingle.idx
+      };
+    }
+
+    // Additive multi-fraction chain: "<fraction> معاد" when intPart === 0, or "<int> و<fraction> معاد" when intPart > 0
+    const addChain = buildChainFractions(rem, 5);
+    const approxSqm = (intPart + addChain.sumVal) * MAAD_SQM;
+    const diffSqm = totalSqm - approxSqm;
+    const metersInfo = formatMetersPhrase(diffSqm);
+
+    const fracStr = addChain.parts.length > 0
+      ? addChain.parts.map(p => p.name).join(" و")
+      : findClosestFraction(rem).item.name;
+
+    let fullWords = "";
+    if (intPart > 0) {
+      const maadLabel = formatMaadIntegerPart(intPart);
+      fullWords = `${maadLabel} و${fracStr} معاد`;
+    } else {
+      fullWords = `${fracStr} معاد`;
+    }
+    if (metersInfo.phrase) {
+      fullWords = `${fullWords} ${metersInfo.phrase}`;
+    }
+
+    const closestSingle = findClosestFraction(rem);
+    return {
+      text: fullWords,
+      diffText: metersInfo.detail,
+      intPart,
+      maadVal: totalMaad,
+      bestIdx: closestSingle.idx
+    };
+  }
+
+  function getNum(id) {
+    const el = document.getElementById(id);
+    if (!el || el.value === "") return null;
+    const v = parseFloat(el.value);
+    return isNaN(v) ? null : v;
+  }
+
+  function avgNonNull(vals) {
+    const valid = vals.filter(v => v !== null);
+    if (valid.length === 0) return 0;
+    return valid.reduce((a, b) => a + b, 0) / valid.length;
+  }
+
+  function calcQuad(idsA, idsB) {
+    const valsA = idsA.map(getNum).filter(v => v !== null);
+    const valsB = idsB.map(getNum).filter(v => v !== null);
+    if (valsA.length === 0 || valsB.length === 0) return 0;
+
+    const a = valsA.reduce((x, y) => x + y, 0) / valsA.length;
+    const b = valsB.reduce((x, y) => x + y, 0) / valsB.length;
+
+    // Regular rectangle: mean of opposite length measurements × mean of opposite width measurements.
+    // If opposite measurements differ, this is a field-measurement estimate, not an exact rectangle.
+    return a * b;
+  }
+
+  function heronTriangle(x, y, z) {
+    if (x <= 0 || y <= 0 || z <= 0) return null;
+    if (x + y <= z || x + z <= y || y + z <= x) return null;
+    const s = (x + y + z) / 2;
+    const areaSq = s * (s - x) * (s - y) * (s - z);
+    return areaSq > 0 ? Math.sqrt(areaSq) : null;
+  }
+
+  // Brahmagupta: maximum area for a cyclic quadrilateral with the entered four sides.
+  function calcIrregularQuadByTriangles() {
+    const a=getNum('q7_e'), b=getNum('q7_w'), c=getNum('q7_s'), d=getNum('q7_n');
+    const sides=[a,b,c,d];
+    if (sides.some(v=>v===null || !Number.isFinite(v) || v<=0)) return 0;
+    const sorted=[...sides].sort((x,y)=>y-x);
+    if (sorted[0] >= sorted[1]+sorted[2]+sorted[3]) return 0;
+    const semi=sides.reduce((sum,v)=>sum+v,0)/2;
+    const product=(semi-a)*(semi-b)*(semi-c)*(semi-d);
+    return product>0 ? Math.sqrt(product) : 0;
+  }
+
+  function buildAreaBreakdown(sqm) {
+    if (!(sqm>0)) return 'لا توجد مساحة محسوبة بعد.';
+    const maad=sqm/MAAD_SQM;
+    let whole=Math.floor(maad+1e-10);
+    let remainder=maad-whole;
+    const pieces=[];
+    if (whole>0) pieces.push({name:formatMaadIntegerPart(whole), value:whole});
+    for (const atom of TIHAMA_ATOMS) {
+      if (atom.val<=remainder+1e-10) {
+        pieces.push({name:atom.name, value:atom.val});
+        remainder-=atom.val;
+      }
+    }
+    if (Math.abs(remainder)<1e-10) remainder=0;
+    const rows=pieces.map(part=>`<div>${part.name}</div><div class="fraction-value">${formatNum(part.value*MAAD_SQM,2)} م²</div>`).join('');
+    const residualSqm=remaind
